@@ -1,7 +1,7 @@
 # Problem 2: Illiquid Asset Valuation & Uncertainty Calibration
 
-**Candidate Name:** [FULL NAME]
-**Institution & Roll Identifier:** [COLLEGE | ROLL NUMBER]
+**Candidate Name:** Diksha Singh
+**Institution & Roll Identifier:** VIT BHOPAL UNIVERSITY,23BAI10951
 **GitHub Repository Link:** [URL]
 **Target Commit Hash:** [SHA]
 
