@@ -9,11 +9,11 @@
 Most corporate bonds trade rarely, so last prices are stale or absent. A desk needs a price **and** how far to trust it: an 80% interval should contain the next trade about 80% of the time, even under bad prints and stress.
 
 ## 2. Solution Approach and Use Case
-1. Load term sheets, government-curve quotes and trades.
-2. Convert each price to a Z-spread, removing coupon, day-count and rate effects.
-3. Share information across bonds through rating, sector, tenor, security, issuer and bond factors.
-4. An analyst picks a bond, or describes an unseen one, and a trade size.
-5. The engine returns price, spread, 50/80/95% bands, grade A–D, days since last trade and a decomposition.
+1. Load term sheets, curve quotes and trades.
+2. Convert prices to Z-spreads.
+3. Share information across bonds through common factors.
+4. An analyst picks or describes a bond, and a trade size.
+5. The engine returns price, spread, 50/80/95% bands, grade A–D and a decomposition.
 
 **Trade-off.** I chose a linear state-space model over trees or neural nets for sparse data, posterior variance, incremental updates and explainability, at the cost of nonlinearity. The filter gives *relative* uncertainty; conformal calibration sets its *scale*.
 
@@ -41,7 +41,7 @@ Tested invariants:
 - Fair-value variance grows during silence and falls after a trade.
 - Price/spread round trip within 1e-7 bps.
 
-Adversarial cases: absurd prints (bounded influence), persistent genuine moves (accepted), invalid prices, dirty CSV rows, bad API requests, backward time. **Limit:** coordinated repeated false prints look like a real move.
+Adversarial tests: absurd prints (bounded influence), persistent genuine moves (accepted), invalid prices, dirty CSV rows, bad API requests, backward time. **Limit:** coordinated repeated false prints look like a real move.
 
 ## 6. Empirical Benchmarks
 Environment: Python 3.13, NumPy 2.5.3, x86_64, 2 CPUs. Synthetic markets: 300 bonds, 420 days, seeds 11/23/37, scored after day 210. Reproduce with `make run`.
@@ -65,7 +65,7 @@ Environment: Python 3.13, NumPy 2.5.3, x86_64, 2 CPUs. Synthetic markets: 300 bo
 Dense covariance buys exact cross-bond learning at O(n²) cost. A short 12-day test at 10× bonds (3,616 states, 105 MB) fell from about 3,500 to **33 trades/s**. Remedy: exploit the block structure (marginalise bond effects conditionally on shared factors, or use a sparse information filter), batch same-day updates into BLAS-3 operations, and partition issuers across workers with a shared factor service. Also missing: persisted state, optionality, rating migrations. Coverage is empirical and marginal, not guaranteed per bond or during abrupt shifts. Bands target next trades; fair-value standard deviation is not separately calibrated.
 
 ## 8. AI Assistance Audit Log
-**Tool:** Claude (Anthropic), via Claude Code, used for design, code, tests and this draft.
+**Tool:** Claude (Anthropic): design, code, tests and this draft.
 
 **Flaw 1: order-dependent valuations.** The first AI-written engine processed same-day trades in file order. The robust update and regime statistic are order-sensitive, and trades carry no timestamps. A CSV round-trip test failed because the loader sorted rows differently from the generator. Fix: canonical same-day ordering, plus a shuffled-input test.
 
