@@ -1,9 +1,8 @@
 # Problem 2: Illiquid Asset Valuation & Uncertainty Calibration
 
 **Candidate Name:** Diksha Singh
+
 **Institution & Roll Identifier:** VIT BHOPAL UNIVERSITY,23BAI10951
-**GitHub Repository Link:** [URL]
-**Target Commit Hash:** [SHA]
 
 ## 1. Problem Definition
 Most corporate bonds trade rarely, so last prices are stale or absent. A desk needs a price **and** how far to trust it: an 80% interval should contain the next trade about 80% of the time, even under bad prints and stress.
